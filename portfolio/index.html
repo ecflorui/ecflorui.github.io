@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krish Singh</title>
+<meta name="claude:search" content="An academic-styled personal portfolio for a computer engineering student. The home page shows a rotating 3D integrated-circuit package with the student's name etched on it, labelled like a datasheet pinout; each pin opens a section typeset like a LaTeX paper with numbered sections, booktabs tables, figures and an interactive wave-equation figure. Three themes: ceramic, epoxy and blueprint. Also called a personal website, resume site or engineering portfolio.">
+<meta name="description" content="Krish Singh: digital IC design, physical design, GPU computing and computer architecture. Electrical & Computer Engineering at UT Austin.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+try{var t=localStorage.getItem('ks-theme');document.documentElement.dataset.pkg=t||(matchMedia('(prefers-color-scheme: dark)').matches?'epoxy':'ceramic')}catch(e){document.documentElement.dataset.pkg='ceramic'}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a href="#" class="me" data-home>Krish Singh</a>
+  <nav class="themes" aria-label="Theme">
+    <button type="button" data-t="ceramic">Ceramic</button>
+    <button type="button" data-t="epoxy">Epoxy</button>
+    <button type="button" data-t="blueprint">Blueprint</button>
+  </nav>
+  <a class="cv" id="cv" href="#" target="_blank" rel="noopener">CV</a>
+</header>
+
+<main class="stage" id="stage">
+  <div class="chip-wrap" id="chipwrap">
+    <canvas id="chip" aria-label="A 3D model of an integrated-circuit package with the name Krish Singh etched on top"></canvas>
+  </div>
+  <svg class="leads" id="leads" aria-hidden="true"></svg>
+  <ol class="pins" id="pins"></ol>
+  <p class="fig1"><span class="fl">Figure 1.</span> <span id="cap"></span></p>
+  <p class="margin" aria-hidden="true">KS-2027 &nbsp;·&nbsp; rev. A &nbsp;·&nbsp; Austin, TX</p>
+</main>
+
+<article class="sheet" id="sheet" aria-hidden="true" tabindex="-1">
+  <div class="runhead"><span id="rh-l"></span><button type="button" class="x" id="close">Close&ensp;✕</button></div>
+  <div class="paper" id="paper"></div>
+</article>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/chip.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
